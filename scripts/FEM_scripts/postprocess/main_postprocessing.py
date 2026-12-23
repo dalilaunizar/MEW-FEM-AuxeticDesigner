@@ -13,7 +13,7 @@ from pathlib import Path
 # ==========================================
 # USER INPUT: ruta del .odb
 # ==========================================
-project_dir = Path.cwd()
+project_dir = Path(__file__).resolve().parents[3]
 odb_dir = project_dir / "output" / "SkinBottom-noOffset" / "SINV-FEM"
 odb_file = odb_dir / "sinv_NoOff.odb"
 # ==========================================

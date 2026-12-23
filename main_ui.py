@@ -73,7 +73,8 @@ def find_rscript():
 
 	for base in base_dirs:
 		if os.path.exists(base):
-			versions = glob.glob(os.path.join(base, "R-*"))
+			# R-4.5.2 forced due to dependencies, but can be: "R-*"
+			versions = glob.glob(os.path.join(base, "R-4.5.2"))  
 			if versions:
 				# Sort versions by newest
 				versions.sort(reverse=True)
@@ -329,6 +330,9 @@ class InverseDesignWindow(QtWidgets.QWidget):
 				os.chdir(script_dir)
 
 			rscript_path = find_rscript()
+
+			print("Rscript seleccionado:", rscript_path)
+
 			if rscript_path is None:
 				print("Rscript.exe not found. Please install R or check your environment.")
 				self.result_label.setText("Error: Rscript not found")

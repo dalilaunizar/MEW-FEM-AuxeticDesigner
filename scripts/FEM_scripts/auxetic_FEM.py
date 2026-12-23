@@ -65,11 +65,12 @@ def sinv(a, b, diameter, x_rep, y_rep, z_rep, id):
 	x_spacing = 4 * a
 	y_spacing = 4 * a
 	z_spacing = diameter
-
-	x_size = 4 * a * x_rep
-	y_size = 4 * a * y_rep
-
+	# auxetic_gcode.py was changed to achive 12x12mm. To maintain the aspect ratio, the dim_size is modified. 
 	frame_length = 10 * a
+	#x_rep = x_rep * 2      # Added to maintain the aspect ratio of the scaffold
+	x_size = 4 * a * x_rep
+	#y_rep = y_rep * 3      # Added to maintain the aspect ratio of the scaffold
+	y_size = 4 * a * y_rep     
 
 	displacement_x = 3 * x_rep * sqrt(a ** 2 + b ** 2)
 	displacement_y = 3 * y_rep * sqrt(a ** 2 + b ** 2)
@@ -435,8 +436,11 @@ def sreg(a, b, diameter, x_rep, y_rep, z_rep, id):
 	x_spacing = 4 * a
 	y_spacing = 4 * a
 	z_spacing = diameter
-
-	x_size = 4 * a * x_rep
+	# auxetic_gcode.py was changed to achive 6x6mm (just xr). To maintain the aspect ratio, the x_rep is modified.
+	frame_length = 10 * a
+	#x_rep = x_rep * 3    # Added to maintain the aspect ratio of the scaffold
+	x_size = 4 * a * x_rep 
+	#y_rep = y_rep * 2    # Added to maintain the aspect ratio of the scaffold
 	y_size = 4 * a * y_rep
 
 	frame_length = 10 * a
@@ -799,7 +803,9 @@ def stri(a, b, diameter, x_rep, y_rep, z_rep, id):
 	y_spacing = 4 * a * sin(pi / 3)
 	z_spacing = diameter
 
+	#x_rep = x_rep * 2    # Added to maintain the aspect ratio of the scaffold
 	x_size = x_spacing * x_rep
+	#y_rep = y_rep * 2    # Added to maintain the aspect ratio of the scaffold
 	y_size = y_spacing * y_rep
 
 	frame_length = 10 * a

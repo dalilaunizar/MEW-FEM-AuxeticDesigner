@@ -4,7 +4,7 @@ from abaqusConstants import *
 from auxetic_FEM import hcell, sreg, sinv, stri
 
 
-design, a, b, d, xr, yr, zr, id = sys.argv[-8:]
+design, a, b, d, xr, yr, zr, id = sys.argv[-8:]   # Extract design parameters main_ui.py line 40
 a, b, d = map(float, [a, b, d])
 xr = int(xr)
 yr = int(yr)
@@ -21,5 +21,5 @@ if design == "SINV":
 if design == "STRI":
 	design_func = stri
 
-design_func(a, b, d, xr, yr, zr, id)
+design_func(a, b, d, xr, yr, zr, id)   # Execute auxetic_FEM.py
 

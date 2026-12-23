@@ -107,9 +107,9 @@ def hcell(a, b, cts, xr, yr, zr, id):
 
 def sreg(a, b, cts, xr, yr, zr, id):
 	a = a / 1000
-	b = b / 1000
-	xr = 2 * xr
-	yr = 2 * yr
+	b = b / 1000 
+	xr = 2 * 3 * xr    # Modify to increase the scaffold size. The original value was: 2 * xr.
+	yr = 2 * 2 * yr    # Modify to increase the scaffold size. The original value was: 2 * yr.
 
 	pore_size = 4 * a
 
@@ -219,8 +219,8 @@ def sreg(a, b, cts, xr, yr, zr, id):
 def sinv(a, b, cts, xr, yr, zr, id):
 	a = a / 1000
 	b = b / 1000
-	xr = 4 * xr
-	yr = 4 * yr
+	xr = 4 * 2 * xr   # Modify to increase the scaffold size. The original value was: 4 * xr.
+	yr = 4 * 3 * yr   # Modify to increase the scaffold size. The original value was: 4 * yr.
 
 	pore_size = 2 * a
 
@@ -334,8 +334,8 @@ def stri(a, b, cts, xr, yr, zr, id):
 
 	a = a / 1000
 	b = b / 1000
-	xr = 2 * xr
-	yr = 2 * yr
+	xr = 2 * 2 * xr   # Modify to increase the scaffold size. The original value was: 2 * xr.
+	yr = 2 * 2 * yr   # Modify to increase the scaffold size. The original value was: 2 * yr.
 
 	zero_degrees_length = 8 * a
 	sixty_dg_length = 12 * a

@@ -2,6 +2,7 @@ import sys
 import os
 import math
 from Strategy.print_transformation import PrintTransformation
+from Strategy.layer_correction import LayerCorrection
 
 
 def hcell(a, b, cts, xr, yr, zr, id):
@@ -147,11 +148,13 @@ def sreg(a, b, cts, xr, yr, zr, id):
 			return CTS - decreased_speed
 
 		stabilization_lines(f, total_x, ystep=0.3, speed=cts, n=5)
+		b_base = b
 		for l in range(zr):
 			f.write(f"\n; START layer {l + 1}/{zr}\n")
 			last_j = round(yr / 2) - 1
 			f.write(f'; START Printing horizontally\n')
 			speed = new_speed(cts, l)
+			b = LayerCorrection.new_amplitude_offset(b_base, l)
 			for j in range(round(yr / 2)):
 				for i in range(xr):
 					f.write(f'G1 X{a} Y{-b} F{speed}\n')
@@ -259,9 +262,11 @@ def sinv(a, b, cts, xr, yr, zr, id):
 			return CTS - decreased_speed
 
 		stabilization_lines(f, total_x, ystep=0.3, speed=cts, n=5)
+		b_base = b
 		for l in range(zr):
 			f.write(f"\n; START layer {l + 1}/{zr}\n")
 			speed = new_speed(cts, l)
+			b = LayerCorrection.new_amplitude_offset(b_base, l)
 			last_j = round(yr / 2) - 1
 			f.write(f'; START Printing horizontally\n')
 			for j in range(round(yr / 2)):
@@ -667,9 +672,11 @@ def stri(a, b, cts, xr, yr, zr, id):
 			return CTS - decreased_speed
 
 		stabilization_lines(f, total_x, ystep=0.3, speed=cts, n=5)
+		b_base = b
 		for l in range(zr):
 			f.write(f"\n; START layer {l + 1}/{zr}\n")
 			speed = new_speed(cts, l)
+			b = LayerCorrection.new_amplitude_offset(b_base, l)
 			zero_degrees_printing(b, speed)
 			sixty_degrees_printing_A(b, speed)
 			relocate_A()
